@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helios Cell - Isi Pulsa & Kuota</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <nav class="bg-blue-600 p-4 text-white shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Helios Cell</h1>
+            <ul class="flex space-x-4">
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mx-auto mt-10 p-4 max-w-xl">
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-semibold mb-4 text-gray-700">Isi Ulang Voucher Data</h2>
+            
+            <div class="mb-4">
+                <label class="block text-gray-600 text-sm mb-2">Nomor Handphone</label>
+                <input type="number" id="phone" placeholder="0812xxxx" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-600 text-sm mb-2">Pilih Paket</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="selectProduct('Voucher 1.5GB 3 Hari', 9000)" class="border p-3 rounded-lg hover:bg-blue-50 focus:bg-blue-100 focus:border-blue-500 text-left">
+                        <p class="font-bold text-sm">Voucher 1.5GB 3 Hari</p>
+                        <p class="text-xs text-blue-600">Rp 9.000</p>
+                    </button>
+                    <button onclick="selectProduct('Voucher 5GB 2 Hari', 9000)" class="border p-3 rounded-lg hover:bg-blue-50 focus:bg-blue-100 focus:border-blue-500 text-left">
+                        <p class="font-bold text-sm">Voucher 5GB 2 Hari </p>
+                        <p class="text-xs text-blue-600">Rp 9.000</p>
+                    </button>
+                    <button onclick="selectProduct('Voucher 2.5GB 5 Hari', 12500)" class="border p-3 rounded-lg hover:bg-blue-50 focus:bg-blue-100 focus:border-blue-500 text-left">
+                        <p class="font-bold text-sm">Voucher 2.5GB 5 Hari</p>
+                        <p class="text-xs text-blue-600">Rp 12.500</p>
+                    </button>
+                    <button onclick="selectProduct('Voucher 12GB 30 Hari', 37500)" class="border p-3 rounded-lg hover:bg-blue-50 focus:bg-blue-100 focus:border-blue-500 text-left">
+                        <p class="font-bold text-sm">Voucher 12GB 30 Hari</p>
+                        <p class="text-xs text-blue-600">Rp 37.500</p>
+                    </button>
+                </div>
+            </div>
+
+            <div class="border-t pt-4">
+                <div class="flex justify-between mb-4">
+                    <span class="text-gray-600">Total Bayar:</span>
+                    <span id="total-price" class="font-bold text-xl text-green-500">Rp 0</span>
+                </div>
+                <button onclick="processOrder()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">Bayar Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+  <script>
+    let selectedProduct = "";
+    let price = 0;
+
+    function selectProduct(name, amt) {
+        selectedProduct = name;
+        price = amt;
+        document.getElementById('total-price').innerText = "Rp " + amt.toLocaleString();
+    }
+
+    function processOrder() {
+        const phone = document.getElementById('phone').value;
+        const adminWhatsApp = "628131170813"; // GANTI dengan nomor WhatsApp Anda (awali dengan 62)
+
+        if (!phone || !selectedProduct) {
+            alert("Mohon isi nomor HP dan pilih produk!");
+            return;
+        }
+
+        // Format pesan WhatsApp
+        const message = `Halo Admin, saya mau beli produk berikut:%0A%0A` +
+                        `*Produk:* ${selectedProduct}%0A` +
+                        `*Nomor HP:* ${phone}%0A` +
+                        `*Total Bayar:* Rp ${price.toLocaleString()}%0A%0A` +
+                        `Mohon instruksi pembayarannya.`;
+
+        // Membuka WhatsApp di tab baru
+        const url = `https://wa.me/${adminWhatsApp}?text=${message}`;
+        window.open(url, '_blank');
+    }
+</script>
